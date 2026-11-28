@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Пульт">
+<meta name="theme-color" content="#0f1115">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<title>Пульт</title>
+<style>
+:root{
+  --bg:#0f1115; --panel:#181b22; --btn:#232733; --btn-hi:#2e3342; --line:#2c3140;
+  --text:#e9ecf2; --muted:#8b93a7; --accent:#4f8cff; --accent-2:#3a6fd8;
+  --ok:#35c46a; --warn:#f0b429; --err:#ef5350; --red:#e5484d;
+  --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
+  font:16px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+  overscroll-behavior:none}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+input,select{font:inherit;color:var(--text);-webkit-user-select:text;user-select:text}
+
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;
+  padding:calc(var(--safe-t) + 10px) 16px 10px;background:rgba(15,17,21,.92);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+header h1{font-size:20px;margin:0;flex:1;font-weight:700;letter-spacing:.2px}
+.status{display:flex;gap:6px}
+.chip{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);
+  background:var(--panel);border-radius:999px;padding:5px 10px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.dot.ok{background:var(--ok)} .dot.warn{background:var(--warn)} .dot.err{background:var(--err)}
+.icon-btn{width:36px;height:36px;border-radius:50%;background:var(--panel);display:grid;place-items:center}
+.icon-btn svg{width:20px;height:20px}
+
+main{padding:4px 16px calc(var(--safe-b) + 84px);max-width:460px;margin:0 auto}
+.page{display:none} .page.active{display:block}
+
+.row{display:grid;gap:10px;margin:12px 0}
+.r2{grid-template-columns:repeat(2,1fr)} .r3{grid-template-columns:repeat(3,1fr)}
+.r4{grid-template-columns:repeat(4,1fr)}
+.k{background:var(--btn);border-radius:16px;min-height:54px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:3px;font-size:13px;color:var(--muted);
+  transition:background .08s,transform .08s;position:relative}
+.k svg{width:24px;height:24px;color:var(--text)}
+.k b{font-size:20px;font-weight:600;color:var(--text)}
+.k.sm{min-height:44px;font-size:14px;color:var(--text)}
+.k.pressed,.k:active{background:var(--btn-hi);transform:scale(.96)}
+.k.power svg{color:var(--red)}
+.k.accent{background:var(--accent);color:#fff} .k.accent svg{color:#fff}
+.k.accent.pressed,.k.accent:active{background:var(--accent-2)}
+.k.flash-err{background:#4a2326}
+
+.section-title{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);
+  margin:22px 4px 4px}
+
+/* D-pad */
+.dpad{position:relative;width:min(74vw,270px);aspect-ratio:1;margin:14px auto 8px;
+  border-radius:50%;background:var(--panel);touch-action:none;box-shadow:inset 0 0 0 1px var(--line)}
+.dpad button{position:absolute;display:grid;place-items:center;color:var(--text)}
+.dpad .d{width:36%;height:30%;border-radius:18px}
+.dpad .d svg{width:30px;height:30px}
+.dpad .d.pressed{background:var(--btn-hi)}
+.dpad .up{top:3%;left:32%} .dpad .down{bottom:3%;left:32%}
+.dpad .left{left:3%;top:35%;width:30%;height:30%} .dpad .right{right:3%;top:35%;width:30%;height:30%}
+.dpad .center{left:32%;top:32%;width:36%;height:36%;border-radius:50%;background:var(--btn);
+  font-weight:700;font-size:18px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.dpad .center.pressed{background:var(--accent)}
+.hint{text-align:center;font-size:12px;color:var(--muted);margin-top:-2px}
+
+/* rocker (громкость / каналы) */
+.rockers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0;align-items:stretch}
+.rocker{background:var(--btn);border-radius:22px;display:flex;flex-direction:column;overflow:hidden}
+.rocker button{flex:1;min-height:58px;display:grid;place-items:center}
+.rocker button.pressed{background:var(--btn-hi)}
+.rocker span{text-align:center;font-size:12px;color:var(--muted);padding:2px 0}
+.rocker svg{width:26px;height:26px}
+.mid-col{display:grid;gap:10px}
+
+.kbd{display:flex;gap:8px;margin:12px 0}
+.kbd input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:12px 14px;outline:none}
+.kbd input:focus{border-color:var(--accent)}
+.kbd .k{min-width:54px;min-height:48px}
+
+.colors{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.colors .k{min-height:30px;border-radius:10px}
+
+/* Приложения */
+.apps-head{display:flex;gap:8px;margin:12px 0}
+.apps-head input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:11px 14px;outline:none}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.app{background:var(--panel);border-radius:18px;padding:14px 8px 12px;display:flex;flex-direction:column;
+  align-items:center;gap:8px;min-height:104px}
+.app.pressed,.app:active{background:var(--btn-hi)}
+.app i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-style:normal;
+  font-weight:700;font-size:20px;color:#fff}
+.app span{font-size:12px;text-align:center;line-height:1.2;word-break:break-word;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.empty{color:var(--muted);text-align:center;padding:30px 10px;font-size:14px;line-height:1.5}
+
+/* Нижняя панель */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;
+  background:rgba(20,22,28,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);padding:6px 8px calc(var(--safe-b) + 6px)}
+nav .tabs{display:grid;grid-template-columns:repeat(3,1fr);width:100%;max-width:460px}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--muted);padding:6px 0}
+nav button svg{width:24px;height:24px}
+nav button.active{color:var(--accent)}
+
+/* Тосты и настройки */
+.toast{position:fixed;left:50%;bottom:calc(var(--safe-b) + 92px);transform:translate(-50%,20px);
+  background:#2a2f3c;color:var(--text);padding:10px 16px;border-radius:14px;font-size:14px;
+  max-width:calc(100% - 32px);opacity:0;pointer-events:none;transition:.2s;z-index:20;text-align:center;
+  box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.err{background:#5a2328}
+
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:30;display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:31;background:var(--panel);border-radius:22px 22px 0 0;
+  padding:18px 18px calc(var(--safe-b) + 18px);max-height:88vh;overflow:auto;transform:translateY(100%);
+  transition:transform .25s;max-width:520px;margin:0 auto}
+.sheet.open{transform:none} .sheet-bg.open{display:block}
+.sheet h2{margin:0 0 14px;font-size:19px}
+.field{margin:0 0 14px}
+.field label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
+.field input,.field select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;
+  padding:12px;outline:none;-webkit-appearance:none;appearance:none}
+.field small{display:block;color:var(--muted);font-size:12px;margin-top:5px;line-height:1.4}
+.sheet .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.sheet .note{font-size:13px;color:var(--muted);line-height:1.5;margin-top:16px;
+  border-top:1px solid var(--line);padding-top:14px}
+.diag{font-size:13px;line-height:1.5;margin:10px 0;color:var(--muted)}
+.diag b{color:var(--text);font-weight:600}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-power" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-recent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m16 9 5 6M21 9l-5 6"/></symbol>
+    <symbol id="i-input" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 9v5M9.5 11.5 12 14l2.5-2.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l6-7zM15 5h2.5v14H15zM19 5h2.5v14H19z"/></symbol>
+    <symbol id="i-rew" viewBox="0 0 24 24" fill="currentColor"><path d="M11 6v12L3 12zM20 6v12l-8-6z"/></symbol>
+    <symbol id="i-ff" viewBox="0 0 24 24" fill="currentColor"><path d="M13 6v12l8-6zM4 6v12l8-6z"/></symbol>
+    <symbol id="i-del" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5h11v14H9l-6-7z"/><path d="m12 9 5 6M17 9l-5 6"/></symbol>
+    <symbol id="i-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M20 5v7a3 3 0 0 1-3 3H5"/><path d="m9 11-4 4 4 4"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="9" rx="2.5"/><circle cx="7.5" cy="12.5" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-tv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8"/></symbol>
+    <symbol id="i-apps" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <h1 id="title">Приставка</h1>
+  <div class="status">
+    <div class="chip" id="st-box" title="Приставка"><span class="dot"></span>Пр.</div>
+    <div class="chip" id="st-ir" title="ИК-модуль телевизора"><span class="dot"></span>ТВ</div>
+  </div>
+  <button class="icon-btn" id="open-settings" aria-label="Настройки"><svg><use href="#i-gear"/></svg></button>
+</header>
+
+<main>
+<!-- ==================== ПРИСТАВКА ==================== -->
+<section class="page active" id="page-box" data-title="Приставка">
+  <div class="row r3">
+    <button class="k power" data-tv="power"><svg><use href="#i-power"/></svg>ТВ</button>
+    <button class="k" data-tv="input"><svg><use href="#i-input"/></svg>Вход ТВ</button>
+    <button class="k power" data-box="POWER" data-confirm="Отправить приставку в сон? Разбудить её потом можно только родным пультом."><svg><use href="#i-power"/></svg>Приставка</button>
+  </div>
+  <div class="row r4">
+    <button class="k" data-box="BACK"><svg><use href="#i-back"/></svg>Назад</button>
+    <button class="k" data-box="HOME"><svg><use href="#i-home"/></svg>Домой</button>
+    <button class="k" data-box="MENU"><svg><use href="#i-menu"/></svg>Меню</button>
+    <button class="k" data-box="APP_SWITCH"><svg><use href="#i-recent"/></svg>Недавн.</button>
+  </div>
+
+  <div class="dpad" data-target="box">
+    <button class="d up" data-box="DPAD_UP" data-repeat aria-label="Вверх"><svg><use href="#i-up"/></svg></button>
+    <button class="d left" data-box="DPAD_LEFT" data-repeat aria-label="Влево"><svg><use href="#i-left"/></svg></button>
+    <button class="d right" data-box="DPAD_RIGHT" data-repeat aria-label="Вправо"><svg><use href="#i-right"/></svg></button>
+    <button class="d down" data-box="DPAD_DOWN" data-repeat aria-label="Вниз"><svg><use href="#i-down"/></svg></button>
+    <button class="center" data-box="DPAD_CENTER" data-longable>OK</button>
+  </div>
+  <div class="hint">Можно водить пальцем по кругу. Долгое нажатие OK — контекстное меню</div>
+
+  <div class="rockers">
+    <div class="rocker">
+      <button data-vol="up" data-repeat aria-label="Громче"><svg><use href="#i-plus"/></svg></button>
+      <span id="vol-label">Громк.</span>
+      <button data-vol="down" data-repeat aria-label="Тише"><svg><use href="#i-minus"/></svg></button>
+    </div>
+    <div class="mid-col">
+      <button class="k" data-vol="mute"><svg><use href="#i-mute"/></svg>Без звука</button>
+      <button class="k" data-box="MEDIA_PLAY_PAUSE"><svg><use href="#i-play"/></svg>Пауза</button>
+    </div>
+    <div class="mid-col">
+      <button class="k" data-box="MEDIA_FAST_FORWARD" data-repeat><svg><use href="#i-ff"/></svg>Вперёд</button>
+      <button class="k" data-box="MEDIA_REWIND" data-repeat><svg><use href="#i-rew"/></svg>Назад</button>
+    </div>
+  </div>
+
+  <div class="section-title">Ввод текста</div>
+  <form class="kbd" id="kbd-form" autocomplete="off">
+    <input id="kbd-text" type="text" placeholder="Текст для поиска…" enterkeyhint="send" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <button class="k accent" type="submit"><svg><use href="#i-enter"/></svg></button>
+  </form>
+  <div class="row r3">
+    <button class="k sm" data-box="DEL" data-repeat><svg><use href="#i-del"/></svg></button>
+    <button class="k sm" data-box="SPACE">Пробел</button>
+    <button class="k sm" data-box="ENTER">Enter</button>
+  </div>
+</section>
+
+<!-- ==================== ТЕЛЕВИЗОР ==================== -->
+<section class="page" id="page-tv" data-title="Телевизор LG">
+  <div class="row r3">
+    <button class="k power" data-tv="power"><svg><use href="#i-power"/></svg>Питание</button>
+    <button class="k" data-tv="input"><svg><use href="#i-input"/></svg>Вход</button>
+    <button class="k" data-tv="mute"><svg><use href="#i-mute"/></svg>Без звука</button>
+  </div>
+
+  <div class="rockers">
+    <div class="rocker">
+      <button data-tv="vol_up" data-repeat aria-label="Громче"><svg><use href="#i-plus"/></svg></button>
+      <span>Громк.</span>
+      <button data-tv="vol_down" data-repeat aria-label="Тише"><svg><use href="#i-minus"/></svg></button>
+    </div>
+    <div class="mid-col">
+      <button class="k" data-tv="menu"><svg><use href="#i-menu"/></svg>Меню</button>
+      <button class="k" data-tv="q_menu">Q.Menu</button>
+    </div>
+    <div class="rocker">
+      <button data-tv="ch_up" data-repeat aria-label="Канал вверх"><svg><use href="#i-up"/></svg></button>
+      <span>Канал</span>
+      <button data-tv="ch_down" data-repeat aria-label="Канал вниз"><svg><use href="#i-down"/></svg></button>
+    </div>
+  </div>
+
+  <div class="dpad" data-target="tv">
+    <button class="d up" data-tv="up" data-repeat aria-label="Вверх"><svg><use href="#i-up"/></svg></button>
+    <button class="d left" data-tv="left" data-repeat aria-label="Влево"><svg><use href="#i-left"/></svg></button>
+    <button class="d right" data-tv="right" data-repeat aria-label="Вправо"><svg><use href="#i-right"/></svg></button>
+    <button class="d down" data-tv="down" data-repeat aria-label="Вниз"><svg><use href="#i-down"/></svg></button>
+    <button class="center" data-tv="ok">OK</button>
+  </div>
+
+  <div class="row r3">
+    <button class="k" data-tv="back"><svg><use href="#i-back"/></svg>Назад</button>
+    <button class="k" data-tv="exit">Выход</button>
+    <button class="k" data-tv="info">Инфо</button>
+  </div>
+
+  <div class="section-title">Цифры</div>
+  <div class="row r3">
+    <button class="k" data-tv="1"><b>1</b></button><button class="k" data-tv="2"><b>2</b></button><button class="k" data-tv="3"><b>3</b></button>
+    <button class="k" data-tv="4"><b>4</b></button><button class="k" data-tv="5"><b>5</b></button><button class="k" data-tv="6"><b>6</b></button>
+    <button class="k" data-tv="7"><b>7</b></button><button class="k" data-tv="8"><b>8</b></button><button class="k" data-tv="9"><b>9</b></button>
+    <button class="k" data-tv="guide">Гид</button><button class="k" data-tv="0"><b>0</b></button><button class="k" data-tv="q_view">Q.View</button>
+  </div>
+
+  <div class="section-title">Прямой выбор входа и питания</div>
+  <div class="row r4">
+    <button class="k sm" data-tv="hdmi1">HDMI1</button>
+    <button class="k sm" data-tv="hdmi2">HDMI2</button>
+    <button class="k sm" data-tv="av1">AV</button>
+    <button class="k sm" data-tv="tv">TV</button>
+  </div>
+  <div class="row r4">
+    <button class="k sm" data-tv="power_on">Вкл.</button>
+    <button class="k sm" data-tv="power_off">Выкл.</button>
+    <button class="k sm" data-tv="ratio">Формат</button>
+    <button class="k sm" data-tv="sleep">Таймер</button>
+  </div>
+  <div class="colors">
+    <button class="k" data-tv="red" style="background:#c0392b" aria-label="Красная"></button>
+    <button class="k" data-tv="green" style="background:#27ae60" aria-label="Зелёная"></button>
+    <button class="k" data-tv="yellow" style="background:#d4ac0d" aria-label="Жёлтая"></button>
+    <button class="k" data-tv="blue" style="background:#2e6fd8" aria-label="Синяя"></button>
+  </div>
+</section>
+
+<!-- ==================== ПРИЛОЖЕНИЯ ==================== -->
+<section class="page" id="page-apps" data-title="Приложения">
+  <div class="apps-head">
+    <input id="apps-filter" type="search" placeholder="Поиск" autocomplete="off">
+    <button class="icon-btn" id="apps-refresh" aria-label="Обновить" style="width:46px;height:46px"><svg><use href="#i-refresh"/></svg></button>
+  </div>
+  <div class="apps" id="apps"></div>
+</section>
+</main>
+
+<nav>
+  <div class="tabs">
+    <button data-page="page-box" class="active"><svg><use href="#i-box"/></svg>Приставка</button>
+    <button data-page="page-tv"><svg><use href="#i-tv"/></svg>Телевизор</button>
+    <button data-page="page-apps"><svg><use href="#i-apps"/></svg>Приложения</button>
+  </div>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<div class="sheet-bg" id="sheet-bg"></div>
+<div class="sheet" id="sheet">
+  <h2>Настройки</h2>
+  <div class="field">
+    <label for="cfg-box">Адрес приставки</label>
+    <input id="cfg-box" type="url" inputmode="url" placeholder="http://192.168.1.50:8765" autocapitalize="off" autocorrect="off">
+    <small>Показывается в Termux на приставке после запуска сервера.</small>
+  </div>
+  <div class="field">
+    <label for="cfg-ir">Адрес ИК-модуля телевизора</label>
+    <input id="cfg-ir" type="url" inputmode="url" placeholder="http://tv-ir.local" autocapitalize="off" autocorrect="off">
+    <small>Плата ESP8266/ESP32 с ИК-светодиодом. Обычно http://tv-ir.local или её IP.</small>
+  </div>
+  <div class="field">
+    <label for="cfg-vol">Кнопки громкости на вкладке «Приставка»</label>
+    <select id="cfg-vol">
+      <option value="auto">Авто (телевизор, если есть ИК-модуль)</option>
+      <option value="tv">Громкость телевизора (ИК)</option>
+      <option value="box">Громкость приставки (Android)</option>
+    </select>
+  </div>
+  <div class="diag" id="diag"></div>
+  <div class="actions">
+    <button class="k sm" id="cfg-test">Проверить</button>
+    <button class="k sm accent" id="cfg-save">Сохранить</button>
+  </div>
+  <div class="note">
+    Чтобы пульт открывался как приложение: в Safari нажмите «Поделиться» → «На экран „Домой“».<br>
+    Телефон должен быть в той же Wi‑Fi сети, что и приставка.
+  </div>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+// ---------- Настройки ----------
+const LS_KEY = 'tvremote.settings.v1';
+let cfg = { box: '', ir: '', vol: 'auto' };
+try { Object.assign(cfg, JSON.parse(localStorage.getItem(LS_KEY) || '{}')); } catch (e) {}
+const saveCfg = () => { try { localStorage.setItem(LS_KEY, JSON.stringify(cfg)); } catch (e) {} };
+const clean = u => (u || '').trim().replace(/\/+$/, '').replace(/^(?!https?:\/\/)(.+)$/i, 'http://$1');
+const sameOrigin = /^https?:$/.test(location.protocol) ? location.origin : '';
+let originRole = null;   // кто отдал эту страницу: 'box' | 'ir'
+
+const boxUrl = () => cfg.box || (originRole === 'box' ? sameOrigin : '');
+const irUrl  = () => cfg.ir  || (originRole === 'ir'  ? sameOrigin : '');
+const volTarget = () => cfg.vol === 'auto' ? (irUrl() ? 'tv' : 'box') : cfg.vol;
+
+// ---------- Сеть ----------
+async function req(base, path, { method = 'GET', body, timeout = 5000 } = {}) {
+  if (!base) throw new Error('не указан адрес');
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), timeout);
+  try {
+    const r = await fetch(base + path, {
+      method, body, signal: ctl.signal, cache: 'no-store',
+      headers: body ? { 'Content-Type': 'text/plain;charset=UTF-8' } : undefined,
+    });
+    let data = {};
+    try { data = await r.json(); } catch (e) {}
+    if (!r.ok || data.ok === false) throw new Error(data.error || ('HTTP ' + r.status));
+    return data;
+  } catch (e) {
+    if (e.name === 'AbortError') throw new Error('нет ответа');
+    if (e instanceof TypeError) throw new Error('нет связи');
+    throw e;
+  } finally { clearTimeout(t); }
+}
+
+const boxKey = (key, long) => req(boxUrl(), '/api/box/key?key=' + encodeURIComponent(key) + (long ? '&long=1' : ''), { timeout: long ? 8000 : 5000 });
+const tvKey  = key => req(irUrl(), '/api/tv/key?key=' + encodeURIComponent(key));
+
+// ---------- Тосты ----------
+let toastTimer;
+function toast(msg, isErr) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.className = 'toast show' + (isErr ? ' err' : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.className = 'toast' + (isErr ? ' err' : ''), isErr ? 3200 : 1600);
+}
+function fail(el, who, e) {
+  if (el) { el.classList.add('flash-err'); setTimeout(() => el.classList.remove('flash-err'), 400); }
+  const hint = who === 'ТВ' && !irUrl() ? 'укажите адрес ИК-модуля в настройках'
+             : who === 'Приставка' && !boxUrl() ? 'укажите адрес приставки в настройках' : e.message;
+  toast(who + ': ' + hint, true);
+}
+
+// ---------- Отправка команды для кнопки ----------
+function commandFor(el, long) {
+  if (el.dataset.box) return () => boxKey(el.dataset.box, long).catch(e => fail(el, 'Приставка', e));
+  if (el.dataset.tv) return () => tvKey(el.dataset.tv).catch(e => fail(el, 'ТВ', e));
+  if (el.dataset.vol) {
+    const v = el.dataset.vol;
+    if (volTarget() === 'tv') return () => tvKey({ up: 'vol_up', down: 'vol_down', mute: 'mute' }[v]).catch(e => fail(el, 'ТВ', e));
+    return () => boxKey({ up: 'VOLUME_UP', down: 'VOLUME_DOWN', mute: 'VOLUME_MUTE' }[v]).catch(e => fail(el, 'Приставка', e));
+  }
+  return null;
+}
+
+function pressFx(el) { el.classList.add('pressed'); setTimeout(() => el.classList.remove('pressed'), 140); }
+
+let suppressClick = null;   // кнопка, для которой клик уже обработан (повтор/долгое нажатие/свайп)
+document.addEventListener('pointerdown', () => { suppressClick = null; }, true);
+
+// Обычные кнопки — по click (не срабатывают при прокрутке страницы)
+document.addEventListener('click', ev => {
+  const el = ev.target.closest('[data-box],[data-tv],[data-vol]');
+  if (!el) return;
+  if (suppressClick === el) { suppressClick = null; return; }
+  if (el.dataset.confirm && !confirm(el.dataset.confirm)) return;
+  const cmd = commandFor(el);
+  if (cmd) { pressFx(el); cmd(); }
+});
+
+// Кнопки с автоповтором (громкость, стрелки) и долгим нажатием (OK)
+document.addEventListener('pointerdown', ev => {
+  const el = ev.target.closest('[data-repeat],[data-longable]');
+  if (!el || ev.button > 0) return;
+  let ended = false, busy = false, timer = null, interval = null;
+  const sx = ev.clientX, sy = ev.clientY;
+  const move = e => { if (Math.hypot(e.clientX - sx, e.clientY - sy) > 18) stop(); };  // это свайп/прокрутка
+  const stop = () => {
+    ended = true; clearTimeout(timer); clearInterval(interval);
+    el.classList.remove('pressed');
+    window.removeEventListener('pointerup', stop); window.removeEventListener('pointercancel', stop);
+    window.removeEventListener('pointermove', move);
+  };
+  window.addEventListener('pointerup', stop); window.addEventListener('pointercancel', stop);
+  window.addEventListener('pointermove', move);
+  el.classList.add('pressed');
+  if (el.hasAttribute('data-repeat')) {
+    timer = setTimeout(() => {
+      if (ended) return;
+      suppressClick = el;
+      const cmd = commandFor(el);
+      const tick = async () => { if (busy || ended) return; busy = true; try { await cmd(); } finally { busy = false; } };
+      tick(); interval = setInterval(tick, 170);
+    }, 420);
+  } else {
+    timer = setTimeout(() => {
+      if (ended) return;
+      suppressClick = el; pressFx(el);
+      commandFor(el, true)();
+      toast('Долгое нажатие');
+    }, 650);
+  }
+});
+
+// Свайпы по кругу D-pad = стрелки
+$$('.dpad').forEach(pad => {
+  let sx = 0, sy = 0, tracking = false;
+  pad.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; tracking = true; });
+  pad.addEventListener('pointerup', e => {
+    if (!tracking) return; tracking = false;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.hypot(dx, dy) < 40) return;
+    const dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+    const btn = $('.' + dir, pad);
+    const target = e.target.closest('button');
+    if (target) suppressClick = target;
+    pressFx(btn); commandFor(btn)();
+  });
+  pad.addEventListener('pointercancel', () => tracking = false);
+});
+
+// ---------- Ввод текста ----------
+$('#kbd-form').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const inp = $('#kbd-text'); const text = inp.value;
+  if (!text) return;
+  try {
+    await req(boxUrl(), '/api/box/text', { method: 'POST', body: text, timeout: 10000 });
+    inp.value = ''; toast('Текст отправлен');
+  } catch (e) { fail(null, 'Приставка', e); }
+});
+
+// ---------- Вкладки ----------
+function showPage(id) {
+  $$('.page').forEach(p => p.classList.toggle('active', p.id === id));
+  $$('nav button').forEach(b => b.classList.toggle('active', b.dataset.page === id));
+  $('#title').textContent = $('#' + id).dataset.title;
+  try { localStorage.setItem('tvremote.page', id); } catch (e) {}
+  if (id === 'page-apps' && !appsLoaded) loadApps();
+  window.scrollTo(0, 0);
+}
+$$('nav button').forEach(b => b.addEventListener('click', () => showPage(b.dataset.page)));
+
+// ---------- Приложения ----------
+const APP_NAMES = {
+  'com.google.android.youtube.tv': 'YouTube', 'com.google.android.youtube': 'YouTube',
+  'com.teamsmart.videomanager.tv': 'SmartTube', 'com.liskovsoft.smarttubetv.beta': 'SmartTube Beta',
+  'org.xbmc.kodi': 'Kodi', 'com.android.settings': 'Настройки', 'com.android.vending': 'Play Маркет',
+  'ru.kinopoisk.tv': 'Кинопоиск', 'ru.ivi.client': 'Иви', 'ru.more.play': 'Okko', 'ru.rt.video.app.tv': 'Wink',
+  'com.netflix.ninja': 'Netflix', 'com.android.chrome': 'Chrome', 'com.android.browser': 'Браузер',
+  'com.droidlogic.mediacenter': 'Медиацентр', 'com.droidlogic.FileBrower': 'Файлы',
+  'com.android.gallery3d': 'Галерея', 'com.android.music': 'Музыка', 'tv.twitch.android.app': 'Twitch',
+  'ru.rutube.app': 'Rutube', 'com.spotify.tv.android': 'Spotify', 'com.vkontakte.android': 'VK',
+  'com.vk.tv': 'VK Видео', 'com.mxtech.videoplayer.ad': 'MX Player', 'org.videolan.vlc': 'VLC',
+  'com.termux': 'Termux', 'com.android.tv.settings': 'Настройки ТВ', 'com.amazon.avod.thirdpartyclient': 'Prime Video',
+  'tv.okko.androidtv': 'Okko', 'ru.start.androidmobile': 'Start', 'com.lazycatsoftware.lazymediadeluxe': 'LazyMedia',
+  'com.ottplay.ottplay': 'OTT Player', 'by.stari4ek.tvirl': 'TVirl', 'ru.iptvremote.android.iptv': 'IPTV',
+  'com.cetusplay.remoteservice': 'CetusPlay', 'com.retroarch': 'RetroArch', 'com.estrongs.android.pop': 'ES Проводник',
+};
+const COLORS = ['#e5484d', '#f76b15', '#d4ac0d', '#30a46c', '#12a594', '#0090ff', '#3e63dd', '#8e4ec6', '#d6409f'];
+const appName = p => APP_NAMES[p] || (s => s.charAt(0).toUpperCase() + s.slice(1))(
+  p.split('.').filter(x => !/^(com|org|ru|tv|net|android|app|apps|mobile|client|io|me)$/i.test(x)).pop() || p);
+const colorFor = p => COLORS[[...p].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % COLORS.length];
+
+let apps = [], appsLoaded = false;
+function renderApps() {
+  const q = $('#apps-filter').value.trim().toLowerCase();
+  const list = apps.map(p => ({ p, n: appName(p) }))
+    .filter(a => !q || a.n.toLowerCase().includes(q) || a.p.toLowerCase().includes(q))
+    .sort((a, b) => (APP_NAMES[b.p] ? 1 : 0) - (APP_NAMES[a.p] ? 1 : 0) || a.n.localeCompare(b.n, 'ru'));
+  const box = $('#apps');
+  box.innerHTML = '';
+  if (!list.length) { box.innerHTML = '<div class="empty" style="grid-column:1/-1">' + (apps.length ? 'Ничего не найдено' : 'Список пуст') + '</div>'; return; }
+  for (const a of list) {
+    const b = document.createElement('button');
+    b.className = 'app';
+    b.innerHTML = '<i></i><span></span>';
+    b.querySelector('i').textContent = a.n.charAt(0).toUpperCase();
+    b.querySelector('i').style.background = colorFor(a.p);
+    b.querySelector('span').textContent = a.n;
+    b.title = a.p;
+    b.addEventListener('click', async () => {
+      pressFx(b);
+      try { await req(boxUrl(), '/api/box/launch?package=' + encodeURIComponent(a.p), { timeout: 15000 }); toast('Запускаю ' + a.n); }
+      catch (e) { fail(null, 'Приставка', e); }
+    });
+    box.appendChild(b);
+  }
+}
+async function loadApps(refresh) {
+  const box = $('#apps');
+  box.innerHTML = '<div class="empty" style="grid-column:1/-1">Загружаю список приложений…</div>';
+  try {
+    const d = await req(boxUrl(), '/api/box/apps' + (refresh ? '?refresh=1' : ''), { timeout: 40000 });
+    apps = d.apps || []; appsLoaded = true; renderApps();
+  } catch (e) {
+    box.innerHTML = '<div class="empty" style="grid-column:1/-1">Не удалось получить список: ' +
+      (boxUrl() ? e.message : 'не указан адрес приставки') + '</div>';
+  }
+}
+$('#apps-filter').addEventListener('input', renderApps);
+$('#apps-refresh').addEventListener('click', () => loadApps(true));
+
+// ---------- Статус устройств ----------
+const status = { box: null, ir: null };
+function setDot(id, state, title) {
+  const chip = $('#st-' + id);
+  chip.querySelector('.dot').className = 'dot ' + (state || '');
+  chip.dataset.msg = title || '';
+}
+async function checkBox() {
+  if (!boxUrl()) { setDot('box', '', 'Приставка: адрес не указан'); return status.box = null; }
+  try {
+    const d = await req(boxUrl(), '/api/info', { timeout: 6000 });
+    setDot('box', d.ready ? 'ok' : 'warn', d.ready ? 'Приставка на связи (' + d.mode + ')' : 'Приставка: ' + d.error);
+    return status.box = d;
+  } catch (e) { setDot('box', 'err', 'Приставка: ' + e.message); return status.box = { error: e.message }; }
+}
+async function checkIr() {
+  if (!irUrl()) { setDot('ir', '', 'ИК-модуль: адрес не указан'); return status.ir = null; }
+  try {
+    const d = await req(irUrl(), '/api/info', { timeout: 4000 });
+    setDot('ir', 'ok', 'ИК-модуль на связи' + (d.rssi ? ' (Wi-Fi ' + d.rssi + ' dBm)' : ''));
+    return status.ir = d;
+  } catch (e) { setDot('ir', 'err', 'ИК-модуль: ' + e.message); return status.ir = { error: e.message }; }
+}
+const refreshStatus = () => Promise.all([checkBox(), checkIr()]).then(updateVolLabel);
+$$('.chip').forEach(c => c.addEventListener('click', () => toast(c.dataset.msg || '…', /err|warn/.test(c.querySelector('.dot').className))));
+function updateVolLabel() { $('#vol-label').textContent = volTarget() === 'tv' ? 'Громк. ТВ' : 'Громк.'; }
+
+// ---------- Окно настроек ----------
+const sheet = $('#sheet'), sheetBg = $('#sheet-bg');
+function openSheet() {
+  $('#cfg-box').value = cfg.box || boxUrl(); $('#cfg-ir').value = cfg.ir || irUrl(); $('#cfg-vol').value = cfg.vol;
+  $('#diag').innerHTML = ''; sheetBg.classList.add('open'); requestAnimationFrame(() => sheet.classList.add('open'));
+}
+function closeSheet() { sheet.classList.remove('open'); sheetBg.classList.remove('open'); }
+function readSheet() {
+  const b = clean($('#cfg-box').value), i = clean($('#cfg-ir').value);
+  cfg.box = b === sameOrigin && originRole === 'box' ? '' : b;
+  cfg.ir = i === sameOrigin && originRole === 'ir' ? '' : i;
+  cfg.vol = $('#cfg-vol').value;
+}
+$('#open-settings').addEventListener('click', openSheet);
+sheetBg.addEventListener('click', closeSheet);
+$('#cfg-save').addEventListener('click', () => { readSheet(); saveCfg(); closeSheet(); appsLoaded = false; refreshStatus(); toast('Сохранено'); });
+$('#cfg-test').addEventListener('click', async () => {
+  readSheet();
+  const d = $('#diag'); d.textContent = 'Проверяю…';
+  const [b, i] = await Promise.all([checkBox(), checkIr()]);
+  const line = (name, s, okText) => '<b>' + name + ':</b> ' + (s === null ? 'адрес не указан' : s.error ? '✖ ' + s.error : s.ready === false ? '⚠ ' + s.error : '✔ ' + okText);
+  d.innerHTML = line('Приставка', b, 'на связи' + (b && b.mode ? ' (режим ' + b.mode + ')' : '')) + '<br>' + line('ИК-модуль', i, 'на связи');
+});
+
+// ---------- Старт ----------
+async function detectOrigin() {
+  if (!sameOrigin) return;
+  try { originRole = (await req(sameOrigin, '/api/info', { timeout: 4000 })).role || null; } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshStatus(); });
+setInterval(() => { if (!document.hidden) refreshStatus(); }, 15000);
+
+(async () => {
+  let page = 'page-box';
+  try { page = localStorage.getItem('tvremote.page') || page; } catch (e) {}
+  if (!$('#' + page)) page = 'page-box';
+  await detectOrigin();
+  showPage(page);
+  await refreshStatus();
+  if (!boxUrl() && !irUrl()) openSheet();
+})();
+})();
+</script>
+</body>
+</html>
