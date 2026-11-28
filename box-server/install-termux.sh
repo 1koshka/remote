@@ -3,9 +3,19 @@
 #   bash install-termux.sh
 set -e
 
-echo "== Устанавливаю пакеты (python, adb, git) =="
-pkg update -y
+echo "== Обновляю Termux и устанавливаю пакеты (python, adb, git) =="
+# Именно upgrade, а не update: иначе новые программы (adb) не запускаются
+# со старыми системными библиотеками (ошибка CANNOT LINK EXECUTABLE).
+yes | pkg upgrade -y
 pkg install -y python android-tools git
+
+if ! adb version >/dev/null 2>&1; then
+  echo
+  echo "!! adb не запускается:"
+  adb version 2>&1 | head -3
+  echo "!! Выполните:  pkg upgrade  — и запустите этот скрипт ещё раз."
+  exit 1
+fi
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 
