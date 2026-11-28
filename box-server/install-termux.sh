@@ -3,11 +3,20 @@
 #   bash install-termux.sh
 set -e
 
+FREE_MB=$(df -Pm "$PREFIX" | awk 'NR==2{print $4}')
+if [ -n "$FREE_MB" ] && [ "$FREE_MB" -lt 150 ]; then
+  echo "!! Мало места: свободно ${FREE_MB} МБ, нужно хотя бы 150 МБ."
+  echo "!! Освободите место (удалите ненужные приложения) или выполните:"
+  echo "!!   pkg uninstall clang llvm libllvm lld; apt autoremove; apt clean"
+  exit 1
+fi
+
 echo "== Обновляю Termux и устанавливаю пакеты (python, adb, git) =="
 # Именно upgrade, а не update: иначе новые программы (adb) не запускаются
 # со старыми системными библиотеками (ошибка CANNOT LINK EXECUTABLE).
+# --no-install-recommends: не тянуть компилятор clang (~300 МБ), он не нужен.
 yes | pkg upgrade -y
-pkg install -y python android-tools git
+pkg install -y --no-install-recommends python android-tools git
 
 if ! adb version >/dev/null 2>&1; then
   echo
