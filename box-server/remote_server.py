@@ -8,7 +8,7 @@
 
 Только стандартная библиотека Python 3 — никаких pip install.
 
-    python remote_server.py                 # порт 8765, всё по умолчанию
+    python remote_server.py                 # порт 8080, всё по умолчанию
     python remote_server.py --port 8080
     python remote_server.py --mode su       # если на приставке есть root
     python remote_server.py --no-monkey     # без быстрого режима monkey
@@ -78,8 +78,12 @@ EXTRA_PACKAGES = [
 PACKAGE_RE = re.compile(r"^[A-Za-z0-9_.]+$")
 
 
+_log_lock = threading.Lock()
+
+
 def log(*args):
-    print(time.strftime("%H:%M:%S"), *args, flush=True)
+    with _log_lock:
+        print(time.strftime("%H:%M:%S"), *args, flush=True)
 
 
 class Device:
@@ -496,7 +500,7 @@ def local_ips():
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     ap = argparse.ArgumentParser(description="Пульт для Android-приставки")
-    ap.add_argument("--port", type=int, default=int(os.environ.get("REMOTE_PORT", 8765)))
+    ap.add_argument("--port", type=int, default=int(os.environ.get("REMOTE_PORT", 8080)))
     ap.add_argument("--mode", choices=["auto", "adb", "su"], default="auto",
                     help="как выполнять команды на приставке (по умолчанию auto)")
     ap.add_argument("--adb-target", default="auto",
