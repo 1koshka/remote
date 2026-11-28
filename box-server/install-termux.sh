@@ -41,7 +41,12 @@ chmod +x ~/.termux/boot/start-remote.sh
 
 echo "== Подключаюсь к ADB самой приставки =="
 adb start-server >/dev/null 2>&1 || true
-adb connect 127.0.0.1:5555 || true
+# Порт ADB по сети на разных прошивках разный (5555, 3222, ...)
+PORT=$(getprop service.adb.tcp.port)
+[ -z "$PORT" ] || [ "$PORT" = "0" ] && PORT=$(getprop persist.adb.tcp.port)
+[ -z "$PORT" ] || [ "$PORT" = "0" ] && PORT=5555
+echo "Порт ADB: $PORT"
+adb connect 127.0.0.1:$PORT || true
 echo
 echo "Если на экране телевизора появилось окно «Разрешить отладку по USB?» —"
 echo "отметьте «Всегда разрешать с этого компьютера» и нажмите ОК пультом."

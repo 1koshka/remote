@@ -88,7 +88,8 @@ class Device:
     def __init__(self, mode, adb_target, use_monkey, monkey_port):
         self.requested_mode = mode
         self.mode = None            # "adb" | "su" | None
-        self.adb_target = adb_target
+        self.auto_target = adb_target in ("", "auto")
+        self.adb_target = "127.0.0.1:5555" if self.auto_target else adb_target
         self.use_monkey = use_monkey
         self.monkey_port = monkey_port
         self.monkey_proc = None
@@ -127,21 +128,48 @@ class Device:
                 self.last_error = "Нет доступа к Android: включите отладку по сети (ADB) или root"
             return False
 
+    def _adb_ports(self):
+        """Порты ADB по сети: прошивки бывают с нестандартным портом (например, 3222)."""
+        ports = []
+        for prop in ("service.adb.tcp.port", "persist.adb.tcp.port"):
+            try:
+                val = subprocess.run(["getprop", prop], capture_output=True, text=True,
+                                     timeout=5).stdout.strip()
+            except Exception:  # noqa: BLE001
+                val = ""
+            if val.isdigit() and int(val) > 0 and val not in ports:
+                ports.append(val)
+        if "5555" not in ports:
+            ports.append("5555")
+        return ports
+
     def _adb_connect(self):
         if not shutil.which("adb"):
             self.last_error = "adb не найден. В Termux: pkg install android-tools"
             return
-        try:
-            out = subprocess.run(["adb", "connect", self.adb_target],
-                                 capture_output=True, text=True, timeout=10)
+        if self.auto_target:
+            targets = ["127.0.0.1:" + p for p in self._adb_ports()]
+        else:
+            targets = [self.adb_target]
+        for target in targets:
+            try:
+                out = subprocess.run(["adb", "connect", target],
+                                     capture_output=True, text=True, timeout=10)
+            except Exception as e:  # noqa: BLE001
+                self.last_error = "adb connect: %s" % e
+                continue
             text = (out.stdout + out.stderr).strip()
             if "unauthorized" in text or "authenticate" in text:
+                self.adb_target = target
                 self.last_error = "Подтвердите «Разрешить отладку» на экране телевизора"
-            elif "refused" in text or "failed" in text or "cannot" in text:
-                self.last_error = ("adb: " + text +
-                                   " — включите «Отладка по сети/ADB» в настройках приставки")
-        except Exception as e:  # noqa: BLE001
-            self.last_error = "adb connect: %s" % e
+                return
+            if "connected to" in text and "failed" not in text and "unable" not in text:
+                if self.adb_target != target:
+                    log("ADB подключён:", target)
+                self.adb_target = target
+                return
+            self.last_error = ("adb: " + text +
+                               " — включите «Отладка по USB/по сети» в настройках приставки")
 
     def _probe(self, mode):
         try:
@@ -471,7 +499,8 @@ def main():
     ap.add_argument("--port", type=int, default=int(os.environ.get("REMOTE_PORT", 8765)))
     ap.add_argument("--mode", choices=["auto", "adb", "su"], default="auto",
                     help="как выполнять команды на приставке (по умолчанию auto)")
-    ap.add_argument("--adb-target", default="127.0.0.1:5555")
+    ap.add_argument("--adb-target", default="auto",
+                    help="адрес ADB, например 127.0.0.1:5555 (по умолчанию ищется сам)")
     ap.add_argument("--no-monkey", action="store_true",
                     help="не использовать быстрый режим monkey, только input keyevent")
     ap.add_argument("--monkey-port", type=int, default=1080)
