@@ -519,7 +519,15 @@ def main():
         log("Внимание:", dev.last_error)
         log("Сервер всё равно запущен — переподключусь при первой команде.")
 
-    httpd = ThreadingHTTPServer(("0.0.0.0", args.port), Handler)
+    try:
+        httpd = ThreadingHTTPServer(("0.0.0.0", args.port), Handler)
+    except OSError as e:
+        if e.errno in (98, 48):  # EADDRINUSE
+            log("Порт %d занят: сервер пульта уже запущен (например, автозапуском)." % args.port)
+            log("Остановите старый:  pkill -f remote_server.py   — и запустите снова.")
+            dev.stop_monkey()
+            return 1
+        raise
     httpd.daemon_threads = True
     for ip in local_ips():
         log("Пульт доступен: http://%s:%d" % (ip, args.port))
