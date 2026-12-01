@@ -15,7 +15,11 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-if pgrep -f remote_server.py >/dev/null 2>&1; then
+# Пульт уже работает? (проверяем и процесс, и порт: процесс, запущенный системой
+# от root, Termux не видит)
+PORT=${REMOTE_PORT:-8080}
+if pgrep -f remote_server.py >/dev/null 2>&1 || \
+   curl -s -m 2 -o /dev/null "http://127.0.0.1:$PORT/api/info" 2>/dev/null; then
   [ $QUIET = 1 ] || echo "Пульт уже работает. Остановить: pkill -f remote_server.py"
   exit 0
 fi

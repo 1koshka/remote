@@ -118,7 +118,12 @@ class Device:
                 self._last_probe = time.time()
                 return True
             self.mode = None
-            modes = [self.requested_mode] if self.requested_mode != "auto" else ["su", "adb"]
+            if self.requested_mode != "auto":
+                modes = [self.requested_mode]
+            elif hasattr(os, "geteuid") and os.geteuid() == 0:
+                modes = ["root"]          # запущены от root автозапуском — ADB не нужен
+            else:
+                modes = ["su", "adb"]
             for m in modes:
                 if m == "adb":
                     self._adb_connect()
@@ -189,6 +194,9 @@ class Device:
             return False
 
     def _wrap(self, mode, cmd):
+        if mode == "root":
+            # системные am/input/pm важнее одноимённых программ Termux
+            return ["/system/bin/sh", "-c", "PATH=/system/bin:/system/xbin:$PATH; " + cmd]
         if mode == "su":
             return ["su", "-c", cmd]
         return ["adb", "-s", self.adb_target, "shell", cmd]
@@ -498,10 +506,15 @@ def local_ips():
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:  # noqa: BLE001
+            pass
     here = os.path.dirname(os.path.abspath(__file__))
     ap = argparse.ArgumentParser(description="Пульт для Android-приставки")
     ap.add_argument("--port", type=int, default=int(os.environ.get("REMOTE_PORT", 8080)))
-    ap.add_argument("--mode", choices=["auto", "adb", "su"], default="auto",
+    ap.add_argument("--mode", choices=["auto", "adb", "su", "root"], default="auto",
                     help="как выполнять команды на приставке (по умолчанию auto)")
     ap.add_argument("--adb-target", default="auto",
                     help="адрес ADB, например 127.0.0.1:5555 (по умолчанию ищется сам)")
@@ -516,22 +529,24 @@ def main():
     Handler.device = dev
     Handler.web_root = os.path.realpath(args.web)
 
-    if dev.ensure():
-        if dev.use_monkey:
-            threading.Thread(target=lambda: dev._monkey_cmd("wake"), daemon=True).start()
-    else:
-        log("Внимание:", dev.last_error)
-        log("Сервер всё равно запущен — переподключусь при первой команде.")
-
     try:
         httpd = ThreadingHTTPServer(("0.0.0.0", args.port), Handler)
     except OSError as e:
         if e.errno in (98, 48):  # EADDRINUSE
             log("Порт %d занят: сервер пульта уже запущен (например, автозапуском)." % args.port)
             log("Остановите старый:  pkill -f remote_server.py   — и запустите снова.")
-            dev.stop_monkey()
             return 1
         raise
+
+    def connect():
+        if dev.ensure():
+            if dev.use_monkey:
+                dev._monkey_cmd("wake")
+        else:
+            log("Внимание:", dev.last_error)
+            log("Сервер всё равно работает — переподключусь при первой команде.")
+    threading.Thread(target=connect, daemon=True).start()
+
     httpd.daemon_threads = True
     for ip in local_ips():
         log("Пульт доступен: http://%s:%d" % (ip, args.port))
