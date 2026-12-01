@@ -16,7 +16,7 @@ cat > "$HOME/.termux/boot/start-remote.sh" <<BOOT
 #!/data/data/com.termux/files/usr/bin/sh
 echo "\$(date '+%d.%m %H:%M:%S') Termux:Boot: автозапуск сработал" >> "\$HOME/remote.log"
 termux-wake-lock
-sleep 15
+sleep 3   # Wi‑Fi ждать не нужно: ADB идёт через 127.0.0.1, а сервер слушает все адреса
 exec sh "$DIR/run.sh" --fg
 BOOT
 chmod +x "$HOME/.termux/boot/start-remote.sh"
